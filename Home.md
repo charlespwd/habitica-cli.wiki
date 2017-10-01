@@ -171,19 +171,85 @@ Success!
 
 #### todos list
 
-#### todos complete
+List your todos.
 
+Usage: `todos list [options]`
+
+Aliases: `todos` | `t`
+
+Options:
+
+  * `-f, --filter [filter]`, List filter type (`all` | `dated` | `completed`).
 
 ```
-habitica $ todos complete 12 13
+habitica $ todos
+─────────────────────────────────────────────────
+ 0      🔥 Make a habitica-cli demo gif
+─────────────────────────────────────────────────
+ 1      🚀 Show others how to use habitica-cli
+─────────────────────────────────────────────────
+ 2      💨 Publish habitica-cli on npm
+─────────────────────────────────────────────────
+
+habitica $ t -f all
+─────────────────────────────────────────────────
+ 0      🔥 Make a habitica-cli demo gif
+─────────────────────────────────────────────────
+ 1      🚀 Show others how to use habitica-cli
+─────────────────────────────────────────────────
+ 2      💨 Publish habitica-cli on npm
+─────────────────────────────────────────────────
+ C0  X  Join Habitica (Check me off!)
+─────────────────────────────────────────────────
+```
+
+#### todos complete
+
+Score one or multiple habits.
+
+Usage: `todos complete [options] [ids...]`
+
+Alias: `todos score` | `tc` | `ts`
+
+Options:
+
+  * `-u, --undo`  Uncomplete a todo.
+  * `-d, --down`  Uncomplete a todo. (alias)
+
+```
+habitica $ todos complete 1 2
 +2.00 MP, +2.90 GP, +20.00 XP
 You've found a Flying Pig Egg!
 +2.9 damage to boss!
+
+habitica $ todos complete --undo C0
+-1.00 MP, -1.03 GP, -6.00 XP
 ```
 
 #### todos add
 
+Create a new task.
+
+Usage: `todos add [options]`
+
+Aliases: `new todo` | `ta`
+
+Options:
+
+  * `-m, --message [message]`  Use the given [message] as todo title and skip the prompt.
+
 #### todos delete
+
+Delete todos.
+
+Usage: `todos delete [options] [ids...]`
+
+Alias: `todo delete` | `destroy todos` | `destroy todo` | `td`
+
+```
+habitica $ todos delete 1
+Success!
+```
 
 ### rewards
 
