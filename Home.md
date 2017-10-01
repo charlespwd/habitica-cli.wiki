@@ -161,11 +161,80 @@ Success!
 
 #### dailies list
 
+List your dailies.
+
+Usage: `dailies list [options]`
+
+Aliases: `dailies` | `d`
+
+Options:
+
+  * `-f, --filter [filter]`, List filter type (`all` | `due` | `grey`).
+
+```
+habitica $ dailies
+────────────────────────────────────
+ 0  ❤️  Do something for wifey
+────────────────────────────────────
+ 2  😎 Do some code
+────────────────────────────────────
+
+habitica $ d -f all
+────────────────────────────────────
+ 0  ❤️  Do something for wifey
+────────────────────────────────────
+ 1  ⚡️ Contribute to habitica-cli
+────────────────────────────────────
+ 2  😎 Do some code
+────────────────────────────────────
+```
+
 #### dailies complete
+
+Score one or multiple habits.
+
+Usage: `dailies complete [options] [ids...]`
+
+Alias: `dailies score` | `dc` | `ds`
+
+Options:
+
+  * `-d, --down`  Undo a complete action on a task.
+
+```
+habitica $ dailies complete 1 2
++2.00 MP, +2.90 GP, +20.00 XP
+You've found a Flying Pig Egg!
++2.9 damage to boss!
+
+habitica $ dailies complete --down C0
+-1.00 MP, -1.03 GP, -6.00 XP
+```
 
 #### dailies add
 
+Create a new daily.
+
+Usage: `dailies add [options]`
+
+Aliases: `new dailies` | `new daily` | `da`
+
+Options:
+
+  * `-m, --message [message]`  Use the given [message] as todo title and skip the prompt.
+
 #### dailies delete
+
+Delete dailies.
+
+Usage: `dailies delete [options] [ids...]`
+
+Alias: `dailies delete` | `destroy dailies` | `destroy daily` | `dd`
+
+```
+habitica $ dailies delete 1
+Success!
+```
 
 ### todos
 
